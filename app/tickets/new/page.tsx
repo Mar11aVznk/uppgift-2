@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { db } from "@/db";
 import { tickets } from "@/db/schema";
 import { redirect } from "next/navigation";
+import Link from "next/link";
 
 
 // Функція для створення нового звернення
@@ -155,6 +156,12 @@ async function NewTicketForm() {
 export default function NewTicketPage() {
   return (
     <main className="mx-auto max-w-4xl p-8">
+      <Link
+        href="/tickets"
+        className="mb-4 inline-block text-blue-600 hover:underline"
+      >
+        ← Tillbaka till ärendelistan
+      </Link>
       <h1 className="mb-6 text-3xl font-bold">
         Create new ticket
       </h1>

@@ -4,6 +4,8 @@ import { Suspense } from "react";
 import { db } from "@/db";
 import { users } from "@/db/schema";
 
+import Link from "next/link";
+
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -30,7 +32,12 @@ async function UsersList() {
 
           <CardContent>
             <p className="mb-4">{user.email}</p>
-            <Button>Visa supportärenden</Button>
+              <Link
+                href={`/tickets?userId=${user.id}`}
+                className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+              >
+                 Visa supportärenden
+              </Link>
           </CardContent>
         </Card>
       ))}
@@ -52,6 +59,14 @@ export default function Home() {
             Ett enkelt system för att registrera och hantera interna
             supportärenden.
           </p>
+        </div>
+        <div className="mb-10">
+          <Link 
+          href="/tickets"
+          className="text-blue-600 hover:underöline font-medium"
+          >
+            Visa alla supportärenden → 
+          </Link>
         </div>
 
         <h2 className="mb-4 text-2xl font-semibold">

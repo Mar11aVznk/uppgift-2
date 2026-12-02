@@ -3,6 +3,8 @@ import { Suspense } from "react";
 import { db } from "@/db";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
+import { eq } from "drizzle-orm";
+import { tickets } from "@/db/schema"
 
 import {
   Card,
@@ -13,8 +15,22 @@ import {
 
 // Окремий компонент для отримання тікетів
 
-async function TicketsList() {
+async function TicketsList({
+  userId,
+}: {
+  userId?: string;
+}) {
+  const parsedUserId = userId ? Number(userId) : undefined;
+
   const allTickets = await db.query.tickets.findMany({
+    where: userId
+      ? parsedUserId &&
+        Number.isInteger(parsedUserId) &&
+        parsedUserId > 0
+        ? eq(tickets.userId, parsedUserId)
+        : eq(tickets.userId, -1)
+      : undefined,
+
     with: {
       user: true,
       category: true,
@@ -112,26 +128,50 @@ async function TicketsList() {
   );
 }
 
+// Компонент для отримання параметрів URL
+async function TicketsContent({
+  searchParams,
+}: {
+  searchParams: Promise<{ userId?: string }>;
+}) {
+  const { userId } = await searchParams;
+
+  return <TicketsList userId={userId} />;
+}
+
 
 // Головна частина сторінки Tickets
-export default function TicketsPage() {
+export default function TicketsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ userId?: string }>;
+}) {
   return (
     <main className="mx-auto max-w-4xl p-8">
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-3xl font-bold">
-          Support Tickets
-        </h1>
+        <div>
+          <Link
+            href="/"
+            className="text-sm text-blue-600 hover:underline"
+          >
+            ← Hem
+          </Link>
+
+          <h1 className="mt-2 text-3xl font-bold">
+            Support Tickets
+          </h1>
+        </div>
 
         <Link
           href="/tickets/new"
           className="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
         >
-           Create new ticket
+          Create new ticket
         </Link>
       </div>
 
       <Suspense fallback={<p>Loading tickets...</p>}>
-        <TicketsList />
+        <TicketsContent searchParams={searchParams} />
       </Suspense>
     </main>
   );
