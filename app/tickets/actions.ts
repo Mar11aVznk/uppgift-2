@@ -1,7 +1,7 @@
 "use server"
 
 import { db } from "@/db"
-import { tickets, ticketStatus } from "@/db/schema"
+import { tickets, ticketStatus, comments } from "@/db/schema"
 import { eq } from "drizzle-orm"
 import { revalidatePath } from "next/cache"
 
@@ -55,5 +55,43 @@ export async function updateTicketStatus(formData: FormData ) {
     //Обновити сторінку
 
     revalidatePath("/tickets")
+    revalidatePath(`/tickets/${ticketId}`)
+}
+
+export async function createComment(formData: FormData) {
+
+    const rawTicketId = formData.get("ticketId")
+    const rawContent = formData.get("content")
+
+    const ticketId = Number(rawTicketId)
+
+    // Перевіряємо ticketId
+    if (!Number.isInteger(ticketId) || ticketId <= 0) {
+        return
+    }
+
+    // Перевіряємо текст коментаря
+    const content = String(rawContent ?? "").trim()
+
+    if (!content) {
+        return
+    }
+
+    // Перевіряємо, чи існує такий тікет
+    const ticket = await db.query.tickets.findFirst({
+        where: eq(tickets.id, ticketId)
+    })
+
+    if (!ticket) {
+        return
+    }
+
+    // Зберігаємо коментар у базі даних
+    await db.insert(comments).values({
+        content: content,
+        ticketId: ticketId
+    })
+
+    // Оновлюємо сторінку конкретного тікета
     revalidatePath(`/tickets/${ticketId}`)
 }

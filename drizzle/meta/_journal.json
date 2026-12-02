@@ -15,6 +15,13 @@
       "when": 1793187916205,
       "tag": "0001_giant_morph",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795681139704,
+      "tag": "0002_faithful_swordsman",
+      "breakpoints": true
     }
   ]
 }

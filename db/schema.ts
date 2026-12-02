@@ -3,6 +3,7 @@ import {
   pgTable,
   pgEnum,
   serial,
+  integer,
   varchar,
   text,
   timestamp,
@@ -29,10 +30,10 @@ export const tickets = pgTable("tickets", {
   title: varchar({ length: 200 }).notNull(),
   description: text().notNull(),
   status: ticketStatus().default("open"),
-  userId: serial()
+  userId: integer()
     .notNull()
     .references(() => users.id),
-  categoryId: serial()
+  categoryId: integer()
     .notNull()
     .references(() => categories.id),
   createdAt: timestamp().notNull().defaultNow(),
@@ -54,7 +55,7 @@ export const ticketsRelations = relations(tickets, ({ one }) => ({
 export const comments = pgTable("comments", {
   id: serial().primaryKey(),
   content: text().notNull(),
-  ticketId: serial()
+  ticketId: integer()
     .notNull()
     .references(() => tickets.id),
   createdAt: timestamp().notNull().defaultNow(),
