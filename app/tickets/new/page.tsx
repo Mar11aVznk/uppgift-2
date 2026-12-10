@@ -4,6 +4,7 @@ import { db } from "@/db";
 import { tickets } from "@/db/schema";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import { connection } from "next/server";
 
 
 // Функція для створення нового звернення
@@ -66,6 +67,7 @@ if (!selectedUser || !selectedCategory) {
 
 // Окремий компонент для отримання даних і форми
 async function NewTicketForm() {
+  await connection();
   // Отримуємо користувачів із бази даних
   const allUsers = await db.query.users.findMany();
 

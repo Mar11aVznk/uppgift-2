@@ -3,6 +3,7 @@ import { Suspense } from "react";
 
 import { db } from "@/db";
 import { users } from "@/db/schema";
+import { connection } from "next/server";
 
 import Link from "next/link";
 
@@ -17,6 +18,8 @@ import {
 
 // Окремий компонент для отримання користувачів
 async function UsersList() {
+  await connection();
+  
   const allUsers = await db.select().from(users);
 
   return (
