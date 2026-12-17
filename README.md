@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Support System
 
-## Getting Started
+## Projektbeskrivning
 
-First, run the development server:
+Support System är en webbapplikation för att hantera supportärenden. Systemet är tänkt för företag och deras supportpersonal.
+
+Användare kan skapa och följa supportärenden.
+
+## Tekniker
+
+Projektet använder:
+
+- Next.js
+- TypeScript
+- PostgreSQL
+- Drizzle ORM
+- Tailwind CSS
+- Docker
+
+## Funktioner
+
+- Skapa och hantera supportärenden.
+- Visa ärenden.
+- Organisera ärenden efter kategori.
+- Hantera ärendestatus.
+- Spara information i en PostgreSQL-databas.
+
+## Installation
+
+Klona projektet från GitHub:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone  https://github.com/Mar11aVznk/uppgift-2.git
+cd uppgift-2
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Installera beroenden:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm ci
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Skapa en `.env`-fil från `.env.example` och fyll i rätt databasuppgifter.
 
-## Learn More
+## Databas
 
-To learn more about Next.js, take a look at the following resources:
+Starta PostgreSQL med Docker Compose:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+docker compose up -d db
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Kör databasmigreringarna:
 
-## Deploy on Vercel
+```bash
+npx drizzle-kit migrate
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Starta applikationen med npm
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Bygg applikationen:
+
+```bash
+npm run build
+```
+
+Starta applikationen:
+
+```bash
+npm run start
+```
+
+Öppna http://localhost:3000 i webbläsaren.
+
+Datorn behöver en kompatibel version av Node.js och tillgång till en PostgreSQL-databas.
+
+## Starta med Docker
+
+Hela applikationen kan också startas med Docker Compose:
+
+```bash
+docker compose up -d --build
+```
+
+Stoppa tjänsterna:
+
+```bash
+docker compose down
+```
+
+Applikationen använder PostgreSQL som databas.
