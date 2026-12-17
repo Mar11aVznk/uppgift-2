@@ -89,3 +89,24 @@ docker compose down
 ```
 
 Applikationen använder PostgreSQL som databas.
+
+## Testdata
+
+Applikationen behöver användare och kategorier för att skapa supportärenden.
+
+Testdata läggs till manuellt med Drizzle Studio.
+
+Starta Drizzle Studio:
+
+```bash
+npx drizzle-kit studio
+```
+
+Öppna länken som visas i terminalen.
+
+Lägg till poster i tabellerna:
+
+- **users:** ange namn och e-postadress.
+- **categories:** ange kategorins namn.
+
+När testdata har lagts till kan du använda dem i applikationen.
